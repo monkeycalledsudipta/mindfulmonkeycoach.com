@@ -33,8 +33,10 @@ const V_ = {
   panjim: { id: "lVTysSQiOeI", title: "Exploring Panjim" },
   batch: { id: "LF9HbpPiQ4o", short: true, title: "The regular parkour batch" },
   notParkour: { id: "OaknzN_cLRw", short: true, title: "What's parkour and what's not!" },
+  bootcamp: { id: "iF31JII6oBQ", title: "Goa's first all-women parkour bootcamp" },
   podcast: { id: "4cw0-5gRD2w", t: 2974, title: "A raw conversation on devotion, Maya and inner awakening" },
 };
+const BC_PAGE = "all-women-parkour-bootcamp.html"; // past-event page for the bootcamp video + photos
 const SPOTIFY = "https://open.spotify.com/episode/54Nv5suDxa9mOo6LTFc88x"; // episode: "Reclaiming Your Inner Power with Sudipta Mondal"
 
 /* About: "Articles I read". img = local copy of the article's own banner (og:image) */
@@ -385,6 +387,14 @@ ${e.price ? `<div class="price"><b>${inr(e.price)}</b>${e.unit ? `<span>${e.unit
 ${list.length ? `<div class="evgrid">${list.map(evCard).join("")}</div>`
     : `<div class="ev-empty rv"><div><b>The next one is being planned.</b><p>Nothing is open for booking right now. New bootcamps, retreats and workshops are announced here and in Sudipta's WhatsApp group first.</p></div>
 <a class="btn btn-white" href="${wa("Hi Sudipta, please let me know about your next bootcamp, retreat or workshop")}" ${ext}>${I.wa} Tell me about the next one</a></div>`}
+<div class="ev-past rv"><div class="ev-past-media">
+<a class="vid ev-past-vid" ${ytA(V_.bootcamp)}><img src="${ytThumb(V_.bootcamp)}" alt="" loading="lazy">${I.play}<div class="cap"><small>Watch · Past bootcamp</small>Goa's first all-women parkour bootcamp</div></a>
+<a class="ev-ph" href="${p}${BC_PAGE}"><img src="${p}images/bootcamp/bc-01-sm.jpg" alt="Women warming up together on the grass at the bootcamp" loading="lazy"></a>
+<a class="ev-ph" href="${p}${BC_PAGE}"><img src="${p}images/bootcamp/bc-02-sm.jpg" alt="The bootcamp group photo, arms in the air" loading="lazy"></a></div>
+<div class="ev-past-tx"><p class="eyebrow" style="margin-bottom:14px">From the last one</p><h3>Goa's first <em>all-women</em> parkour bootcamp.</h3>
+<p>Women aged 13 to 70, out in nature, climbing, jumping, balancing, rolling and turning cartwheels. Organised and curated by Sudipta for Goa Parkour.</p>
+<div class="row-btns"><a class="btn btn-white" href="${p}${BC_PAGE}">See the photos and story →</a>
+${list.length ? `<a class="btn btn-line" href="${wa("Hi Sudipta, I saw your all-women parkour bootcamp. Please let me know about the next bootcamp")}" ${ext}>${I.wa} Ask about the next one</a>` : ""}</div></div></div>
 </div>`, "blue").replace('<section class="sec bg-blue events', '<section id="upcoming" class="sec bg-blue events');
 }
 page("courses.html", { title: "Courses · Mindful Monkey", desc: "LEAP, Playsophy, Goa group classes and Discovery calls with Sudipta Mondal.", on: "Courses" }, (p) => `
@@ -565,6 +575,48 @@ page("online-coaching/compare.html", { title: "LEAP vs Playsophy · Mindful Monk
 </div></section>`);
 
 /* =================== TESTIMONIALS =================== */
+/* =================== ALL-WOMEN BOOTCAMP (event recap) ===================
+   Photos: images/bootcamp/bc-NN.jpg (1600px) + bc-NN-sm.jpg (800px), from "Sudipta - Bootcamp images" (bc-01 = 1.jpeg, bc-02 = 2.jpeg, then the DSC files in order).
+   Copy is from Sudipta's Instagram caption for the event. */
+const BC_N = 23;
+const bcImg = (p, n, sm) => `${p}images/bootcamp/bc-${String(n).padStart(2, "0")}${sm ? "-sm" : ""}.jpg`;
+const IG_H = (h) => `<a href="https://www.instagram.com/${h}/" ${ext}>@${h}</a>`;
+page(BC_PAGE, { title: "Goa's first all-women parkour bootcamp · Mindful Monkey", desc: "Women aged 13 to 70 climbing, jumping, balancing and rolling in nature: Goa's first all-women parkour bootcamp by Goa Parkour with Panjim People Project, curated by Sudipta Mondal.", on: "Courses", waText: "Hi Sudipta, please let me know about your next bootcamp" }, (p) => `
+<section class="phero" style="padding-bottom:50px"><div class="wrap">
+<p class="eyebrow">Bootcamp · Goa Parkour with Panjim People Project</p><h1>Goa's first <em>all-women</em> parkour bootcamp.</h1>
+<p class="lede">Women aged 13 to 70, out in nature, climbing, jumping, balancing, rolling and turning cartwheels. No fancy gyms. No workout routines.</p>
+<div class="row-btns" style="margin-top:32px"><a class="btn btn-blue" href="${wa("Hi Sudipta, I saw your all-women parkour bootcamp. Please let me know about the next bootcamp")}" ${ext}>${I.wa} Tell me about the next one</a>
+<a class="btn btn-line" ${ytA(V_.bootcamp)}>${I.yt} Watch the film</a></div>
+</div></section>
+<section style="padding-bottom:90px"><div class="wrap"><a class="bc-hero rv" href="${bcImg(p, 2)}" data-lb><img src="${bcImg(p, 2)}" alt="The bootcamp group photo, arms in the air"></a></div></section>
+
+${sec("sec bg-blush", `<div class="wrap two bc-story">
+<div class="rv"><p class="eyebrow" style="margin-bottom:18px">Just picture this</p><h2 class="h2" style="font-size:clamp(36px,4vw,54px)">Bare feet, big laughs, <em>no holding back.</em></h2>
+<p class="l">Bare feet hitting the ground. Hands reaching for the next climb. Bodies jumping, balancing, rolling and turning cartwheels.</p>
+<p class="l">Laughter all around, women cheering each other on, and a whole lot of uninhibited movement. Everyone was out there playing, exploring and trying new things together.</p></div>
+<a class="vid rv" ${ytA(V_.bootcamp)}><img src="${ytThumb(V_.bootcamp)}" alt="" loading="lazy">${I.play}<div class="cap"><small>Watch</small>The bootcamp, on film</div></a>
+</div>`, "blush")}
+
+<section class="sec"><div class="wrap two" style="align-items:center">
+<a class="bc-side rv" href="${bcImg(p, 1)}" data-lb><img src="${bcImg(p, 1, true)}" alt="Women warming up together on the grass" loading="lazy"></a>
+<div class="rv"><p class="eyebrow" style="margin-bottom:18px">Why parkour</p><h2 class="h2" style="font-size:clamp(36px,4vw,54px)">Movement is more than <em>a workout.</em></h2>
+<p class="l">At Goa Parkour, being active isn't about workouts, calories or fitness goals. It's about building confidence, learning new skills, connecting with people and rediscovering the joy of being outdoors.</p>
+<p class="l">Parkour is one of the finest ways to bring all of that together.</p></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<p class="eyebrow" style="margin-bottom:16px">Photos</p><h2 class="h2" style="margin-bottom:36px;font-size:clamp(36px,4vw,54px)">The day, <em>in pictures.</em></h2>
+<div class="bc-gal">${Array.from({ length: BC_N - 2 }, (_, i) => i + 3).map((n) => `<a href="${bcImg(p, n)}" data-lb><img src="${bcImg(p, n, true)}" alt="Bootcamp photo ${n - 2}" loading="lazy"></a>`).join("")}</div>
+<p class="bc-credits rv"><b>Organiser and curator</b> ${IG_H("sudipta03")} · <b>Guest coaches</b> ${IG_H("movement.mage")}, ${IG_H("tanmayaagnihotri")}, ${IG_H("pournimafreerun")} · <b>By</b> ${IG_H("goaparkour")} <b>in association with</b> ${IG_H("panjimpeopleproject")}</p>
+</div></section>
+
+${sec("sec bg-blue", `<div class="wrap bc-next rv">
+<p class="eyebrow" style="margin-bottom:16px">What's next</p><h2 class="h2" style="font-size:clamp(40px,4.8vw,64px)">This is only <em>the beginning.</em></h2>
+<p>There's much more planned for the women of Goa. Message Sudipta to hear about the next bootcamp first.</p>
+<div class="row-btns" style="justify-content:center"><a class="btn btn-white" href="${wa("Hi Sudipta, I saw your all-women parkour bootcamp. Please let me know about the next bootcamp")}" ${ext}>${I.wa} Tell me about the next one</a>
+<a class="btn btn-line" href="${p}courses.html#upcoming">Upcoming events</a></div>
+</div>`, "blue")}`);
+
 page("testimonials.html", { title: "Testimonials · Mindful Monkey", desc: "Real stories from LEAP, Playsophy and group-class students of Sudipta Mondal.", on: "Testimonials" }, (p) => `
 <section class="phero" style="padding-bottom:70px"><div class="wrap"><p class="eyebrow">Real people, real change</p><h1>In their <em>words.</em></h1></div></section>
 ${sec("sec bg-blush", `<div class="wrap"><div class="tgrid g2">${TESTI.map((t) => tcard({ ...t, q: t.full || t.q })).join("")}</div></div>`, "blush")}

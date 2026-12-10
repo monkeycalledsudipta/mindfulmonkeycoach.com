@@ -542,7 +542,42 @@ footer .base a:hover{color:#fff}
 @media (max-width:640px){.rgrid,.evgrid{grid-template-columns:1fr}.ev-empty{padding:26px 22px}.ev-empty b{font-size:26px}.tl-after{margin-top:34px}}
 @media (max-width:560px){.rbd small,.ev-when{font-size:12px}}
 /* phones: keep the outer bubbles inside the screen */
-@media (max-width:560px){.orbit{margin:0 26px}}
+@media (max-width:900px){.orbit{margin:0 26px}}
 /* reading list: two cards fill the row instead of leaving an empty third column */
 .rgrid.n2{grid-template-columns:1fr 1fr}
 @media (max-width:640px){.rgrid.n2{grid-template-columns:1fr}}
+/* bootcamps: video + two photos from a past bootcamp, under the upcoming list (Courses) */
+.ev-past{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:center;margin-top:48px}
+.ev-past-media{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ev-past-media .ev-past-vid{grid-column:1/-1;aspect-ratio:16/9;border-radius:22px}
+.ev-ph{display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/2}
+.ev-ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ev-ph:hover img{transform:scale(1.04)}
+.ev-past h3{font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
+.ev-past h3 em{color:var(--blush)}
+.ev-past-tx p:not(.eyebrow){color:rgba(255,255,255,.82);font-size:16px;line-height:1.6;max-width:440px}
+.ev-past-tx .row-btns{margin-top:24px}
+.ev-past-tx .btn-line{color:#fff}
+@media (max-width:900px){.ev-past{grid-template-columns:1fr;gap:26px;margin-top:36px}}
+/* all-women bootcamp page */
+.bc-hero{display:block;border-radius:26px;overflow:hidden;aspect-ratio:3/2;max-height:78vh;width:100%}
+.bc-hero img,.bc-side img{width:100%;height:100%;object-fit:cover}
+.bc-side{display:block;border-radius:22px;overflow:hidden;aspect-ratio:3/2}
+.bc-story{align-items:center}
+.bc-story .vid{aspect-ratio:16/9;border-radius:22px}
+.bc-gal{columns:3;column-gap:16px}
+.bc-gal a{display:block;break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;background:var(--blush)}
+.bc-gal img{width:100%;height:auto;display:block;transition:transform .4s}
+.bc-gal a:hover img{transform:scale(1.03)}
+.bc-credits{margin-top:30px;font-size:15px;line-height:1.8;max-width:900px}
+.bc-credits b{font:500 12px "DM Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-right:4px}
+.bc-next{text-align:center;max-width:760px;margin:0 auto}
+.bc-next p:not(.eyebrow){color:rgba(255,255,255,.85);font-size:17px;margin:18px auto 30px;max-width:520px}
+@media (max-width:900px){.bc-gal{columns:2;column-gap:12px}.bc-gal a{margin-bottom:12px}}
+/* photo viewer ([data-lb] links) */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(10,18,36,.94);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lb img{max-width:94vw;max-height:86vh;border-radius:10px;object-fit:contain}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:52px;height:52px;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;transform:translateY(-50%)}.lb .nx{right:16px;top:50%;transform:translateY(-50%)}
+.lb .n{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font:500 12px "DM Mono";letter-spacing:.12em}
+@media (max-width:640px){.lb .pv,.lb .nx{top:auto;bottom:8px;transform:none}.lb .n{bottom:26px}}

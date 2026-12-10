@@ -49,7 +49,7 @@
       var phone = (f.elements.phone.value || "").trim();
       var interest = f.elements.interest.value;
       var join = f.elements.join && f.elements.join.checked;
-      var msg = "Hi Sudipta, I am " + (name || "interested in your coaching") + (name ? "." : "") +
+      var msg = "Hi Sudipta" + (name ? ", I am " + name + "." : ".") +
         (interest && interest !== "Not sure yet" ? " I am interested in " + interest + "." : " I am not sure which course suits me yet. Can you help me choose?") +
         (phone ? " My WhatsApp number is " + phone + "." : "") +
         (join ? " I would also like to join your daily WhatsApp group." : "");
@@ -95,23 +95,52 @@
   /* Home hero: a self-hosted, silent loop (images/hero-loop*.mp4, cut from "Back to your roots" from 0:41).
      A plain muted <video playsinline> autoplays on phones too, which the YouTube embed never did.
      Phones get the smaller portrait crop. The photo stays underneath until the video is actually playing.
-     Off for ?static, reduced motion and data-saver. */
+     Only ?static turns it off. Reduced motion and data saver no longer do: many Android battery savers
+     switch on "reduce motion" without telling the user, which left the hero as a still photo on those phones. */
   var still = /[?&]static(?:[=&#]|$)/.test(location.search) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var NC = "https://www.youtube-nocookie.com/embed/";
   var hv = document.querySelector("video.hero-vid");
-  var saveData = navigator.connection && navigator.connection.saveData;
-  if (hv && !still && !saveData) {
+  if (hv && !/[?&]static(?:[=&#]|$)/.test(location.search)) {
     var small = window.matchMedia("(max-width: 760px)").matches;
-    hv.muted = true; hv.defaultMuted = true; hv.setAttribute("muted", "");
-    hv.src = hv.getAttribute(small ? "data-sm" : "data-lg");
+    var lg = hv.getAttribute("data-lg"), sm = hv.getAttribute("data-sm");
+    hv.muted = true; hv.defaultMuted = true; hv.setAttribute("muted", ""); hv.setAttribute("playsinline", ""); hv.setAttribute("webkit-playsinline", "");
+    hv.playsInline = true;
+    hv.src = small ? sm : lg;
     hv.preload = "auto";
     hv.addEventListener("playing", function () { hv.classList.add("on"); });
+    // a phone that can't decode one file gets the other
+    hv.addEventListener("error", function () { if (hv.getAttribute("src") !== lg) { hv.src = lg; tryPlay(); } });
     var tryPlay = function () { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); };
-    tryPlay();
-    // iOS Low Power Mode blocks autoplay; the first touch anywhere starts it instead
-    var kick = function () { if (hv.paused) tryPlay(); window.removeEventListener("touchstart", kick); window.removeEventListener("scroll", kick); };
-    window.addEventListener("touchstart", kick, { passive: true }); window.addEventListener("scroll", kick, { passive: true });
+    hv.addEventListener("canplay", function () { if (hv.paused) tryPlay(); });
+    hv.load(); tryPlay();
+    // iOS Low Power Mode and some Android browsers block autoplay; the first tap, touch-release or key starts it instead
+    var evs = ["touchend", "click", "pointerup", "keydown", "scroll"];
+    var kick = function () { if (hv.paused) tryPlay(); };
+    evs.forEach(function (n) { window.addEventListener(n, kick, { passive: true }); });
+    hv.addEventListener("playing", function () { evs.forEach(function (n) { window.removeEventListener(n, kick); }); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden && hv.paused) tryPlay(); });
+    window.addEventListener("pageshow", function () { if (hv.paused) tryPlay(); });
+  }
+  /* photo viewer: links marked data-lb open the big photo on the page; arrows, swipe, Esc */
+  var lbs = [].slice.call(document.querySelectorAll("a[data-lb]"));
+  if (lbs.length) {
+    var lb = null, li = 0, sx = null;
+    var lbShow = function (i) { li = (i + lbs.length) % lbs.length; lb.querySelector("img").src = lbs[li].href; lb.querySelector(".n").textContent = (li + 1) + " / " + lbs.length; };
+    var lbClose = function () { if (lb) { lb.remove(); lb = null; document.body.style.overflow = ""; } };
+    lbs.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        lb = document.createElement("div"); lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Photo");
+        lb.innerHTML = '<img alt=""><button class="x" aria-label="Close">\u00d7</button><button class="pv" aria-label="Previous photo">\u2039</button><button class="nx" aria-label="Next photo">\u203a</button><div class="n"></div>';
+        lb.addEventListener("click", function (ev) { var t = ev.target; if (t.classList.contains("pv")) lbShow(li - 1); else if (t.classList.contains("nx")) lbShow(li + 1); else if (t.tagName !== "IMG") lbClose(); });
+        lb.addEventListener("touchstart", function (ev) { sx = ev.touches[0].clientX; }, { passive: true });
+        lb.addEventListener("touchend", function (ev) { if (sx == null) return; var d = ev.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 40) lbShow(li + (d < 0 ? 1 : -1)); });
+        document.body.appendChild(lb); document.body.style.overflow = "hidden"; lbShow(i);
+        if (lbs.length < 2) { lb.querySelector(".pv").remove(); lb.querySelector(".nx").remove(); }
+      });
+    });
+    document.addEventListener("keydown", function (e) { if (!lb) return; if (e.key === "Escape") lbClose(); else if (e.key === "ArrowLeft") lbShow(li - 1); else if (e.key === "ArrowRight") lbShow(li + 1); });
   }
   var modal = null;
   function closeYt() { if (modal) { modal.remove(); modal = null; document.body.style.overflow = ""; } }
@@ -179,7 +208,7 @@
     var bubs = [].slice.call(orbit.querySelectorAll(".bub"));
     var mouse = null, t0 = performance.now();
     var st = bubs.map(function (b, i) { return { b: b, ox: 0, oy: 0, ph: i * 1.7, sp: 0.5 + (i % 3) * 0.17 }; });
-    orbit.addEventListener("mousemove", function (e) { var r = orbit.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; });
+    orbit.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; var r = orbit.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; });
     orbit.addEventListener("mouseleave", function () { mouse = null; });
     bubs.forEach(function (b) {
       b.addEventListener("click", function (e) {
@@ -192,7 +221,7 @@
           if (tip) {
             tip.style.setProperty("--tx", "0px");
             var tr = tip.getBoundingClientRect(), vw = document.documentElement.clientWidth, sh = 0;
-            if (tr.right > vw - 10) sh = vw - 10 - tr.right; else if (tr.left < 10) sh = 10 - tr.left;
+            if (tr.right > vw - 18) sh = vw - 18 - tr.right; else if (tr.left < 18) sh = 18 - tr.left; // 18px covers the bubble's float
             tip.style.setProperty("--tx", sh + "px");
           }
           b.classList.add("open");
