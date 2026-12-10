@@ -228,6 +228,15 @@
     var w = document.documentElement.clientWidth; if (w === lastW) return; lastW = w;
     clearTimeout(tm); tm = setTimeout(place, 300);
   });
+  // the page can grow after load (lazy photos, late fonts, embeds); stale spots leave the monkey floating
+  // in the wrong section with that section's colour, so re-place whenever the page height really changes
+  var lastH = 0;
+  if ("ResizeObserver" in window) new ResizeObserver(function () {
+    var h = document.documentElement.scrollHeight;
+    if (!lastH) { lastH = h; return; }
+    if (Math.abs(h - lastH) < 40) return; lastH = h;
+    clearTimeout(tm); tm = setTimeout(place, 300);
+  }).observe(document.body);
   var go = function () { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { setTimeout(place, 150); }); };
   if (document.readyState === "complete") go(); else window.addEventListener("load", go);
 })();
