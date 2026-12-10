@@ -211,10 +211,10 @@
             draw(mid, x, y, t2 < 0.5 ? A.face : B.face, s, 1, bgAt(y - 40));
           } else if (t2 < 0.5) {
             // hop up out of the current spot and fade
-            var k = t2 * 2; draw(mid, A.x, A.y - 160 * K * k, A.face, sc(A), 1 - k, A.fill);
+            var k = t2 * 2, ya = A.y - 160 * K * k; draw(mid, A.x, ya, A.face, sc(A), 1 - k, bgAt(ya - 40)); // body takes the colour of where it is now
           } else {
             // drop into the next spot and fade in
-            var k2 = (t2 - 0.5) * 2; draw(mid, B.x, B.y - 160 * K * (1 - k2), B.face, sc(B), k2, B === foot ? foot.fill : B.fill);
+            var k2 = (t2 - 0.5) * 2, yb = B.y - 160 * K * (1 - k2); draw(mid, B.x, yb, B.face, sc(B), k2, B === foot ? foot.fill : bgAt(yb - 40));
           }
         }
       }
