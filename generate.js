@@ -579,6 +579,8 @@ page("online-coaching/compare.html", { title: "LEAP vs Playsophy · Mindful Monk
    Photos: images/bootcamp/bc-NN.jpg (1600px) + bc-NN-sm.jpg (800px), from "Sudipta - Bootcamp images" (bc-01 = 1.jpeg, bc-02 = 2.jpeg, then the DSC files in order).
    Copy is from Sudipta's Instagram caption for the event. */
 const BC_N = 23;
+// pixel size of each bc-NN-sm.jpg, so the gallery keeps its layout before the lazy photos load (the monkey placement measures it early)
+const BC_DIM = { 1: [800, 533], 2: [800, 533], 3: [800, 533], 4: [533, 800], 5: [533, 800], 6: [533, 800], 7: [533, 800], 8: [533, 800], 9: [800, 533], 10: [800, 533], 11: [800, 533], 12: [800, 533], 13: [533, 800], 14: [533, 800], 15: [533, 800], 16: [533, 800], 17: [533, 800], 18: [533, 800], 19: [533, 800], 20: [533, 800], 21: [800, 533], 22: [800, 533], 23: [800, 533] };
 const bcImg = (p, n, sm) => `${p}images/bootcamp/bc-${String(n).padStart(2, "0")}${sm ? "-sm" : ""}.jpg`;
 const IG_H = (h) => `<a href="https://www.instagram.com/${h}/" ${ext}>@${h}</a>`;
 page(BC_PAGE, { title: "Goa's first all-women parkour bootcamp · Mindful Monkey", desc: "Women aged 13 to 70 climbing, jumping, balancing and rolling in nature: Goa's first all-women parkour bootcamp by Goa Parkour with Panjim People Project, curated by Sudipta Mondal.", on: "Courses", waText: "Hi Sudipta, please let me know about your next bootcamp" }, (p) => `
@@ -588,7 +590,7 @@ page(BC_PAGE, { title: "Goa's first all-women parkour bootcamp · Mindful Monkey
 <div class="row-btns" style="margin-top:32px"><a class="btn btn-blue" href="${wa("Hi Sudipta, I saw your all-women parkour bootcamp. Please let me know about the next bootcamp")}" ${ext}>${I.wa} Tell me about the next one</a>
 <a class="btn btn-line" ${ytA(V_.bootcamp)}>${I.yt} Watch the film</a></div>
 </div></section>
-<section style="padding-bottom:90px"><div class="wrap"><a class="bc-hero rv" href="${bcImg(p, 2)}" data-lb><img src="${bcImg(p, 2)}" alt="The bootcamp group photo, arms in the air"></a></div></section>
+<section style="padding-bottom:90px"><div class="wrap"><a class="bc-hero" href="${bcImg(p, 2)}" data-lb><img src="${bcImg(p, 2)}" alt="The bootcamp group photo, arms in the air"></a></div></section>
 
 ${sec("sec bg-blush", `<div class="wrap two bc-story">
 <div class="rv"><p class="eyebrow" style="margin-bottom:18px">Just picture this</p><h2 class="h2" style="font-size:clamp(36px,4vw,54px)">Bare feet, big laughs, <em>no holding back.</em></h2>
@@ -598,7 +600,7 @@ ${sec("sec bg-blush", `<div class="wrap two bc-story">
 </div>`, "blush")}
 
 <section class="sec"><div class="wrap two" style="align-items:center">
-<a class="bc-side rv" href="${bcImg(p, 1)}" data-lb><img src="${bcImg(p, 1, true)}" alt="Women warming up together on the grass" loading="lazy"></a>
+<a class="bc-side" href="${bcImg(p, 1)}" data-lb><img src="${bcImg(p, 1, true)}" alt="Women warming up together on the grass" loading="lazy"></a>
 <div class="rv"><p class="eyebrow" style="margin-bottom:18px">Why parkour</p><h2 class="h2" style="font-size:clamp(36px,4vw,54px)">Movement is more than <em>a workout.</em></h2>
 <p class="l">At Goa Parkour, being active isn't about workouts, calories or fitness goals. It's about building confidence, learning new skills, connecting with people and rediscovering the joy of being outdoors.</p>
 <p class="l">Parkour is one of the finest ways to bring all of that together.</p></div>
@@ -606,7 +608,7 @@ ${sec("sec bg-blush", `<div class="wrap two bc-story">
 
 <section class="sec" style="padding-top:0"><div class="wrap">
 <p class="eyebrow" style="margin-bottom:16px">Photos</p><h2 class="h2" style="margin-bottom:36px;font-size:clamp(36px,4vw,54px)">The day, <em>in pictures.</em></h2>
-<div class="bc-gal">${Array.from({ length: BC_N - 2 }, (_, i) => i + 3).map((n) => `<a href="${bcImg(p, n)}" data-lb><img src="${bcImg(p, n, true)}" alt="Bootcamp photo ${n - 2}" loading="lazy"></a>`).join("")}</div>
+<div class="bc-gal">${Array.from({ length: BC_N - 2 }, (_, i) => i + 3).map((n) => `<a href="${bcImg(p, n)}" data-lb><img src="${bcImg(p, n, true)}" width="${BC_DIM[n][0]}" height="${BC_DIM[n][1]}" alt="Bootcamp photo ${n - 2}" loading="lazy"></a>`).join("")}</div>
 <p class="bc-credits rv"><b>Organiser and curator</b> ${IG_H("sudipta03")} · <b>Guest coaches</b> ${IG_H("movement.mage")}, ${IG_H("tanmayaagnihotri")}, ${IG_H("pournimafreerun")} · <b>By</b> ${IG_H("goaparkour")} <b>in association with</b> ${IG_H("panjimpeopleproject")}</p>
 </div></section>
 
