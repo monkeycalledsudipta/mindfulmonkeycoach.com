@@ -127,7 +127,7 @@
     var vb = svg.viewBox.baseVal, q = doc(svg.getBoundingClientRect()), k = (q.x1 - q.x0) / vb.width;
     var d = R.draw(P.meditate, { lw: 1.5 });
     var low = Math.max.apply(null, d.feet.map(function (f) { return Math.max(f.ankle[1], f.toe[1]) + 3; }).concat(d.hands.map(function (h) { return h[1] + 4; })));
-    return { pose: "meditate", x: q.x0 + (0 - vb.x) * k, y: q.y0 + (low - vb.y) * k, face: 1, scale: k, fill: "#101B33", el: svg };
+    return { pose: "meditate", x: q.x0 + (0 - vb.x) * k, y: q.y0 + (low - vb.y) * k, face: 1, scale: k, fill: "#0F4A9A", el: svg };
   }
   function startTravel() {
     spots = placed.map(function (p) { return p.spot; }).sort(function (a, b) { return a.y - b.y; });

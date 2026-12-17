@@ -73,16 +73,16 @@ const inr = (n) => `<span data-inr="${n}">₹${n.toLocaleString("en-IN")}</span>
 let waveN = 0;
 const wave = (fill) => {
   const flip = waveN++ % 2 ? ' style="transform:scaleX(-1)"' : "";
-  const line = fill === "#FFFFFF" || fill === "#FCEEF1" ? "#9CC2FF" : "#F4C9D2";
+  const line = fill === "#FFFFFF" || fill === "#FFF8E1" ? "#9CC2FF" : "#F6D35B";
   return `<svg class="wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"${flip}><path d="M0 95 C 240 30 420 30 720 85 S 1180 140 1440 60 L1440 150 L0 150Z" fill="${fill}"/><path d="M0 70 C 260 10 440 10 720 62 S 1180 120 1440 35" fill="none" stroke="${line}" stroke-width="2" opacity=".7" vector-effect="non-scaling-stroke"/></svg>`;
 };
-const C = { white: "#FFFFFF", blush: "#FCEEF1", blue: "#0F4A9A", brown: "#14213D" };
+const C = { white: "#FFFFFF", blush: "#FFF8E1", blue: "#0F4A9A", brown: "#0F4A9A" };
 const sec = (cls, inner, w) => `<section class="${cls}${w ? " wave-top" : ""}">${w ? wave(C[w]) : ""}${inner}</section>`;
 const faq = (q, a) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`;
 const logo = `<span class="badge"><svg viewBox="0 0 183 187.2" aria-hidden="true"><use href="#mk"/></svg></span>`;
 
 /* footer meditating monkey, drawn at build time from the rig */
-const med = RIG.draw(RIG.POSES.meditate, { line: "#D4A62A", fill: "#101B33", lw: 1.5 });
+const med = RIG.draw(RIG.POSES.meditate, { line: "#D4A62A", fill: "#0F4A9A", lw: 1.5 });
 const MED_SVG = `<svg viewBox="${(med.bbox.x0 - 4).toFixed(1)} ${(med.bbox.y0 - 4).toFixed(1)} ${(med.bbox.x1 - med.bbox.x0 + 8).toFixed(1)} ${(med.bbox.y1 - med.bbox.y0 + 8).toFixed(1)}" aria-hidden="true">${med.svg}</svg>`;
 
 /* ---------- data ---------- */
@@ -318,7 +318,7 @@ ${sec("sec story bg-blush", `<div class="wrap">
 <section class="sec method"><div class="wrap">
 <div class="rv"><p class="eyebrow">The Sudipta Method</p><h2 class="h2" style="margin:20px 0 26px">Many disciplines.<br><em>One whole human.</em></h2>
 <p class="lede">A practical, person-first framework. Your practice is shaped around where you are today and what you want your life to make possible.</p>
-<p style="margin-top:22px;font-size:14px;color:var(--brown-mute)">Tap a bubble to see how it fits in.</p></div>
+<p style="margin-top:22px;font-size:14px;color:var(--blue)">Tap a bubble to see how it fits in.</p></div>
 <div class="orbit"><div class="ring" style="width:78%;height:76%"></div><div class="ring" style="width:100%;height:98%;opacity:.6"></div>
 <div class="me"><img src="${p}images/about-portrait.jpg" alt="Sudipta Mondal"></div>
 ${BUBBLES.map(([t, x, y, d, cl, tip]) => `<span class="bub" style="left:${x}%;top:${y}%;--d:${d}px" tabindex="0">${t}<span class="tip">${tip}</span></span>`).join("")}
@@ -326,7 +326,7 @@ ${BUBBLES.map(([t, x, y, d, cl, tip]) => `<span class="bub" style="left:${x}%;to
 
 ${sec("sec bg-brown", `<div class="wrap">
 <div class="two"><div><p class="eyebrow">My philosophy</p><h2 class="h2" style="margin-top:20px">Simple principles<br><em>for a complex life.</em></h2></div>
-<div><p style="color:rgba(255,255,255,.82)">No quick fixes and no aesthetic ideals. Just practical ways to become stronger, steadier and more alive, for the long term.</p>
+<div><p style="color:#fff">No quick fixes and no aesthetic ideals. Just practical ways to become stronger, steadier and more alive, for the long term.</p>
 <div class="status"><span class="dot"></span><div><b>Apex Movement certification: ongoing</b><span>I'm currently training towards my Apex Movement parkour coach certification.</span></div></div></div></div>
 <div class="pr"><div><span>01</span><h3>Movement is medicine</h3><p>Not punishment. We train for a body that can meet life with confidence, strength and ease.</p></div>
 <div><span>02</span><h3>Play is serious work</h3><p>Curiosity makes us adaptable. Play reconnects us to our instincts and makes practice last.</p></div>
@@ -383,7 +383,7 @@ ${e.price ? `<div class="price"><b>${inr(e.price)}</b>${e.unit ? `<span>${e.unit
 <a class="btn btn-blue" href="${wa(`Hi I am interested in the ${e.title} ${e.type.toLowerCase()}`)}" ${ext}>${I.wa} I'm interested</a></div></div>`;
   return sec("sec bg-blue events", `<div class="wrap">
 <div class="head-row"><div><p class="eyebrow" style="margin-bottom:16px">Coming up</p><h2 class="h2" style="font-size:clamp(40px,4.8vw,64px)">Upcoming bootcamps,<br>retreats <em>and workshops.</em></h2></div>
-<p style="font-size:15px;max-width:340px;color:rgba(255,255,255,.82)">New dates are announced here as soon as they are set. Message Sudipta to save your place.</p></div>
+<p style="font-size:15px;max-width:340px;color:#fff">New dates are announced here as soon as they are set. Message Sudipta to save your place.</p></div>
 ${list.length ? `<div class="evgrid">${list.map(evCard).join("")}</div>`
     : `<div class="ev-empty rv"><div><b>The next one is being planned.</b><p>Nothing is open for booking right now. New bootcamps, retreats and workshops are announced here and in Sudipta's WhatsApp group first.</p></div>
 <a class="btn btn-white" href="${wa("Hi Sudipta, please let me know about your next bootcamp, retreat or workshop")}" ${ext}>${I.wa} Tell me about the next one</a></div>`}
@@ -418,7 +418,7 @@ function coursePage(file, o) {
   page(file, { title: `${o.name} · Mindful Monkey`, desc: o.desc, on: "Courses", waText: `Hi I am interested in ${AS(o.name)}` }, (p) => `
 <section class="phero"><div class="wrap grid">
 <div><p class="eyebrow">${o.eyebrow}</p><h1>${o.h1 || o.name}</h1>
-<p class="lede" style="font-size:22px;color:var(--brown)">${o.lead}</p>
+<p class="lede" style="font-size:22px;color:var(--blue)">${o.lead}</p>
 <p style="margin-top:16px;max-width:560px">${o.intro}</p>
 <div class="meta">${o.meta.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
 <div class="row-btns"><a class="btn btn-blue" href="${waCourse(AS(o.name))}" ${ext}>${I.wa} ${o.name === "Discovery Call" ? "Book a Discovery Call" : "I'm interested in " + o.name}</a>${o.brochure ? `<a class="text-link" href="${o.brochure}" ${ext}>Download the brochure ↗</a>` : ""}</div>
@@ -430,7 +430,7 @@ ${o.sections(p)}`);
 const priceSection = (o, inner) => sec("sec bg-brown", `<div class="wrap pbox">
 <div class="rv"><p class="eyebrow">${o.pe || "Investment"}</p><h2 class="h2" style="margin-top:18px">${o.ph}</h2>${inner}</div>
 <div class="rv" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
-<p style="color:rgba(255,255,255,.82);max-width:440px">${o.pn}</p>
+<p style="color:#fff;max-width:440px">${o.pn}</p>
 <a class="btn btn-white" href="${waCourse(AS(o.name))}" ${ext}>${I.wa} ${o.name === "Discovery Call" ? "Book a Discovery Call" : "I'm interested in " + o.name}</a>
 ${o.extra || ""}</div></div>`, "brown");
 
@@ -489,7 +489,7 @@ ${sec("sec bg-blush", `<div class="wrap">
 <div class="rv"><span>03</span><h3>Beyond movement</h3><p>Food, seasonal living, music and voice practices.</p></div>
 <div class="rv"><span>04</span><h3>Support</h3><p>Weekly notes, self-practice and group Q&amp;A on WhatsApp.</p></div></div>
 <ul class="dots" style="margin-top:44px;max-width:900px"><li>Small group, up to 10 women</li><li>Sat: journaling and self-practice</li><li>Sun: group Q&amp;A (voice notes, video review)</li><li>Mon, Wed, Fri: rest</li></ul>
-<p style="font-size:14px;color:var(--brown-mute);margin-top:18px">Class time elsewhere: EST 8:00 to 9:00 PM, CST 7:00 to 8:00 PM, PST 5:00 to 6:00 PM (the previous day).</p>
+<p style="font-size:14px;color:var(--blue);margin-top:18px">Class time elsewhere: EST 8:00 to 9:00 PM, CST 7:00 to 8:00 PM, PST 5:00 to 6:00 PM (the previous day).</p>
 </div>`, "blush")}
 <section class="sec fit"><div class="wrap">
 <div class="rv"><p class="eyebrow">Who it's for</p><h2 class="h2" style="font-size:clamp(38px,4.4vw,58px);margin-top:18px">Playsophy is for you <em>if…</em></h2>
@@ -526,7 +526,7 @@ ${sec("sec bg-blush", `<div class="wrap">
 </div>`, "blush")}
 ${sec("sec bg-blue", `<div class="wrap pbox">
 <div class="rv"><p class="eyebrow">Packages</p><h2 class="h2" style="margin:18px 0 22px">Drop in, or <em>commit.</em></h2>
-<p style="color:rgba(255,255,255,.82);max-width:440px">Billing is for the full month. Joining mid-month? A lower package or the drop-in rate applies for that month.</p>
+<p style="color:#fff;max-width:440px">Billing is for the full month. Joining mid-month? A lower package or the drop-in rate applies for that month.</p>
 <div style="margin-top:28px"><a class="btn btn-white" href="${waCourse("Group Classes")}" ${ext}>${I.wa} I'm interested in Group Classes</a></div></div>
 <table class="ptable rv"><tr><th>Package</th><th>Fee</th></tr>
 ${[["Drop-in", 850], ["6 sessions", 4200], ["8 sessions", 4800], ["10 sessions", 6000], ["12 sessions", 7000]].map(([k, v]) => `<tr><td>${k}</td><td><b>${inr(v)}</b></td></tr>`).join("")}</table>
